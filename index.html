@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Digital Agronomist - Presisi Rekomendasi Pertanian</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#2e150b",
+                        "secondary-fixed": "#b9f474",
+                        "surface-tint": "#006e1c",
+                        "on-primary-fixed": "#002204",
+                        "on-primary-container": "#003c0b",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#171d14",
+                        "background": "#f5fced",
+                        "surface-container-high": "#e3ebdc",
+                        "tertiary-fixed-dim": "#ebbcac",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#0f2000",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#2e4f00",
+                        "primary-fixed-dim": "#78dc77",
+                        "surface-container-highest": "#dee5d6",
+                        "inverse-on-surface": "#ecf3e4",
+                        "tertiary": "#7a5649",
+                        "surface-bright": "#f5fced",
+                        "on-surface-variant": "#3f4a3c",
+                        "secondary-container": "#b9f474",
+                        "secondary-fixed-dim": "#9ed75b",
+                        "on-secondary-container": "#437000",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-primary-fixed-variant": "#005313",
+                        "primary-container": "#4caf50",
+                        "tertiary-container": "#bd9283",
+                        "outline-variant": "#becab9",
+                        "outline": "#6f7a6b",
+                        "inverse-primary": "#78dc77",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#3e6a00",
+                        "on-tertiary-container": "#492c20",
+                        "on-tertiary-fixed-variant": "#603f33",
+                        "on-surface": "#171d14",
+                        "primary": "#006e1c",
+                        "inverse-surface": "#2c3228",
+                        "primary-fixed": "#94f990",
+                        "surface-variant": "#dee5d6",
+                        "surface-dim": "#d5dcce",
+                        "surface-container": "#e9f0e1",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff6e7",
+                        "surface": "#f5fced",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .no-line-rule {
+            border: none !important;
+        }
+
+        .tonal-shift-bg {
+            transition: background-color 0.3s ease;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            background: #B9F474;
+            border-radius: 4px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #006E1C;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 4px 12px rgba(0, 110, 28, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-background font-body text-on-background antialiased">
+    <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl no-line-rule">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex justify-between items-center h-20">
+            <div class="text-xl sm:text-2xl font-black text-green-800 dark:text-green-400 tracking-tighter font-headline">Digital
+                Agronomist</div>
+            <div class="hidden md:flex items-center space-x-8 font-headline font-bold tracking-tight">
+                <a class="text-green-700 dark:text-green-400 border-b-2 border-green-700 dark:border-green-400 pb-1"
+                    href="#">Katalog</a>
+                <a class="text-zinc-600 dark:text-zinc-400 hover:text-green-700 dark:hover:text-green-400 transition-colors"
+                    href="#">Insektisida</a>
+                <a class="text-zinc-600 dark:text-zinc-400 hover:text-green-700 dark:hover:text-green-400 transition-colors"
+                    href="#">Herbisida</a>
+                <a class="text-zinc-600 dark:text-zinc-400 hover:text-green-700 dark:hover:text-green-400 transition-colors"
+                    href="#">Fungisida</a>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-6">
+                <div class="relative hidden lg:block">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-sm w-64"
+                        placeholder="Cari produk..." type="text" />
+                </div>
+                <button
+                    class="hidden sm:block bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline font-bold scale-95 active:scale-90 transition-transform hover:opacity-90">Konsultasi</button>
+                <button class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors text-primary">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-20">
+        <section class="relative min-h-[870px] flex flex-col items-center justify-center overflow-hidden py-24 px-8">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover opacity-10 grayscale-[0.2]"
+                    data-alt="expansive aerial view of lush geometric paddy fields in soft morning sunlight with light atmospheric haze"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7SZ7AV-2P4iFAI4-bR-H5UYU7OWZYfo4G9fNyzJFBmu6dHLK4LoxTwADqK1a_MUQmfQxfac3CpsZSkFGhzv47MIauP7n13yrPYSzYLccVnKXUKs14CIOS9JwxmX-McpdVlGdWYjsEU01bGsT2NNEkQIoZjdw75hbzZjT1oF_tvMC9-Ys-XiY2KcORjr6wssoE0NECRxsMVs9x5nEerZr6nAz2duSAl0f02DJFCT6eOOJcMKHRhYnkiEaBPjLx7Z4pY4UXsUqgzbY" />
+                <div class="absolute inset-0 bg-gradient-to-b from-background via-background/60 to-background"></div>
+            </div>
+            <div class="relative z-10 max-w-5xl w-full text-center mb-16">
+                <h1
+                    class="font-headline font-extrabold text-4xl sm:text-5xl md:text-7xl text-on-surface tracking-tight leading-[1.1] mb-6">
+                    Rekomendasi Produk <br /><span class="text-primary italic">Pertanian Anda</span>
+                </h1>
+                <p class="text-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                    Sistem pendukung keputusan presisi untuk optimasi hasil panen. Gunakan parameter di bawah untuk
+                    mendapatkan advisory produk agrokimia terbaik.
+                </p>
+            </div>
+            <div
+                class="relative z-10 w-full max-w-5xl bg-surface-container-lowest/80 backdrop-blur-2xl rounded-[2.5rem] p-6 sm:p-8 md:p-12 shadow-[0_32px_64px_-12px_rgba(23,29,20,0.06)]">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-10">
+                    <div class="space-y-6">
+                        <label class="flex items-center gap-2 font-headline font-bold text-on-surface">
+                            <span class="material-symbols-outlined text-primary">bug_report</span>
+                            Serangga
+                        </label>
+                        <div class="flex justify-between px-1 mb-1 text-[10px] font-headline font-bold text-primary/60">
+                            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                        </div><input id="serangga-slider" class="w-full" max="5" min="0" type="range" value="3" />
+                        <div
+                            class="flex justify-between text-[0.6875rem] font-label font-bold uppercase tracking-wider text-outline">
+                            <span>Nihil</span>
+                            <span>Kritis</span>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <label class="flex items-center gap-2 font-headline font-bold text-on-surface">
+                            <span class="material-symbols-outlined text-primary">potted_plant</span>
+                            Jamur
+                        </label>
+                        <div class="flex justify-between px-1 mb-1 text-[10px] font-headline font-bold text-primary/60">
+                            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                        </div><input id="jamur-slider" class="w-full" max="5" min="0" type="range" value="2" />
+                        <div
+                            class="flex justify-between text-[0.6875rem] font-label font-bold uppercase tracking-wider text-outline">
+                            <span>Nihil</span>
+                            <span>Kritis</span>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <label class="flex items-center gap-2 font-headline font-bold text-on-surface">
+                            <span class="material-symbols-outlined text-primary">eco</span>
+                            Tanaman
+                        </label>
+                        <div class="flex justify-between px-1 mb-1 text-[10px] font-headline font-bold text-primary/60">
+                            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                        </div><input id="tanaman-slider" class="w-full" max="5" min="0" type="range" value="4" />
+                        <div
+                            class="flex justify-between text-[0.6875rem] font-label font-bold uppercase tracking-wider text-outline">
+                            <span>Belum Tanam</span>
+                            <span>Panen</span>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <label class="flex items-center gap-2 font-headline font-bold text-on-surface">
+                            <span class="material-symbols-outlined text-primary">payments</span>
+                            Budget (IDR)
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-0 bottom-2 text-primary font-bold">Rp</span>
+                            <input
+                                class="w-full bg-transparent border-none border-b border-outline/30 focus:border-primary focus:ring-0 pl-7 pb-2 font-headline font-bold text-lg"
+                                id="budget-display"
+                                oninput="let val = this.value.replace(/\D/g, ''); if(val) { let num = parseInt(val); document.getElementById('budget-slider').value = num; this.value = num.toLocaleString('id-ID'); } else { this.value = ''; }"
+                                type="text" value="250.000" />
+                        </div>
+                        <input class="w-full" id="budget-slider" max="10000000" min="50000"
+                            oninput="document.getElementById('budget-display').value = Number(this.value).toLocaleString('id-ID')"
+                            step="50000" type="range" value="250000" />
+                    </div>
+                </div>
+                <div class="mt-12 flex justify-center">
+                    <button onclick="recommendProducts()"
+                        class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-12 py-5 rounded-full font-headline font-extrabold text-lg shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                        Cari Produk Rekomendasi
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section class="max-w-7xl mx-auto px-8 py-24">
+            <div class="grid grid-cols-1 gap-24">
+                <div>
+                    <div class="flex items-baseline gap-4 mb-10">
+                        <h2 class="font-headline font-extrabold text-3xl text-on-surface">Insektisida</h2>
+                        <div class="h-[2px] flex-grow bg-outline-variant/20"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div
+                            class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] hover:translate-y-[-4px] transition-transform duration-500 group">
+                            <div class="relative aspect-square mb-6 overflow-visible">
+                                <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
+                                    data-alt="white professional pesticide bottle against a clean green organic agricultural background with soft botanical shadows"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5yhCI9VlIVFq4hBkACRu5-_JEebi2-3M3roLhpHP2WB_i_ApKLG-v_exNQEkeMUNWc9dqkeus_ch1P1FDVW8LXDH4Azjb5iB0E6N7ss_btXI-g4S9cPIf8XNHkvcQGZN7wCJ-jRSyzN5DZL8f0j_aXmPDpwp-kJ9RjlckYeNHClW6oULxFDGdd1igFjstDxQPD4IVLgHB3ur4f9EydGQTNWaJR45MDayxvDjRhAjQ2GnZDeehNUYrUPH0OONs7P7P4URNpekw0nc" />
+                                <span
+                                    class="absolute top-0 right-0 bg-tertiary-container text-on-tertiary-container text-[0.6875rem] font-label font-bold uppercase tracking-widest px-3 py-1 rounded-full">Fast
+                                    Action</span>
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-on-surface mb-1">Alika 100ml</h3>
+                            <p class="text-sm text-on-surface-variant font-body mb-4">Volume: 100ml</p>
+                            <div class="flex justify-between items-center mt-auto">
+                                <span class="font-headline font-extrabold text-2xl text-secondary">Rp 65.000</span>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+                                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] hover:translate-y-[-4px] transition-transform duration-500 group">
+                            <div class="relative aspect-square mb-6">
+                                <img class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
+                                    data-alt="macro detail of water droplets on a healthy green leaf representing crop protection and purity"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp-1nPVo9SJd-KcUCGGTURAPEQtlyp72gP_viunH3hlWfGjuY4RdIJ8_K7WRIuSk_cDJZKWlFc_p2VXNoNhlTUEz5PrcDYvkvNLhf5OY1SbegIBcIqOmIfV0HLzE5qPr0w1gfb680MTISmPlY6NDOL3HdgcJt_4LDQn40CfI-BFchZvtzo2bCDDr-1rWYt5TFbQNYA0WQVSNBi9c1mZKqseF4i7yHEeFNQ4x_JGW8AX_v9TmkAPARb7s-m_MzvLdtwGC1bBO8Oc18" />
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-on-surface mb-1">Abacel 250ml</h3>
+                            <p class="text-sm text-on-surface-variant font-body mb-4">Volume: 250ml</p>
+                            <div class="flex justify-between items-center mt-auto">
+                                <span class="font-headline font-extrabold text-2xl text-secondary">Rp 100.000</span>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+                                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] hover:translate-y-[-4px] transition-transform duration-500 group">
+                            <div class="relative aspect-square mb-6">
+                                <img class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
+                                    data-alt="agricultural scientist holding professional crop spray container in a greenhouse with soft depth of field"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3f5mpuUYt5g0wwtTLT0gpWVWzNzTL_-x0IRWpJR-GINGT-7s-wPRLZl6SVJbC39xQJk8zyH8PCK_SOmjz3SWpxqL83nRDZNoACB8LdxeAlhfCAqBHDGpeXhqqcadGFNGFlEYODpQFtAVIExFNr6MkzQixWk5G8DSH605p4_2RZx0N_NsKnp8hsiFD3XN3EgWpdRkUWEZNckz1ed-xF8qgOOxK8tfWu_WpBaWMBPeB73XOMceZREUDUt8vSX1rTQrmZqv3FkIXZNI" />
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-on-surface mb-1">Incipio 500ml</h3>
+                            <p class="text-sm text-on-surface-variant font-body mb-4">Volume: 500ml</p>
+                            <div class="flex justify-between items-center mt-auto">
+                                <span class="font-headline font-extrabold text-2xl text-secondary">Rp 165.000</span>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+                                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-4 mb-10">
+                        <h2 class="font-headline font-extrabold text-3xl text-on-surface">Herbisida</h2>
+                        <div class="h-[2px] flex-grow bg-outline-variant/20"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div
+                            class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] hover:translate-y-[-4px] transition-transform duration-500">
+                            <h3 class="font-headline font-bold text-xl text-on-surface mb-1">Tamaxone 100ml</h3>
+                            <p class="text-sm text-on-surface-variant font-body mb-6">Volume: 100ml</p>
+                            <img class="w-full aspect-video object-cover rounded-2xl mb-6"
+                                data-alt="modern farm landscape with organized rows of crops under a bright blue sky emphasizing weed-free soil"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzhhBJXnVi4lr2KI8oJ0Vt16rr3i_vX5NmMxquL672HkEULDPNGtLzu-VsB7XaeXohvMsa4o6ZZbeTwpTNUIL4iqgXdDZ4DwhXkTvTfVNuKiz6_gdbI8aKzj-ED7CBOOoGEMzKz0Ys-97roipf0vmjHJcDfgLc2U0cUgUxxfxBZerieiNcN1dp8QdEYDvofdby-3nVauFJ3GR_TqJasZgeZdDrzOWB6BH9zGOAUXK11cnaNsU06VZ2E4ERJp3Ms22ppg1ELO1C38k" />
+                            <div class="flex justify-between items-center">
+                                <span class="font-headline font-extrabold text-2xl text-secondary">Rp 70.000</span>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] hover:translate-y-[-4px] transition-transform duration-500">
+                            <h3 class="font-headline font-bold text-xl text-on-surface mb-1">Tridoxone 250ml</h3>
+                            <p class="text-sm text-on-surface-variant font-body mb-6">Volume: 250ml</p>
+                            <img class="w-full aspect-video object-cover rounded-2xl mb-6"
+                                data-alt="close up of fertile dark soil being prepared for planting in a modern sustainable farm"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkaQzUIyOTjCV4OfiyVg0SJbNigCvAqTPvHyKSqsWQ0G5PIL5J4vPgnXZSSOXFcfLd-Q9hQ82mHGnDv0nrs8ke_VlUsyaSuIBUER6kL03XEArJ7bBVQFJQH3Eg8eyxqwo2tDZAOlMcoYHHXa8tKyeLfMq8QAHduKFNTX-z01hC94b0cOfbf_vBSHracX5xlbmrrACZXuxLUvx-dzcaJRllFyKqeXytuh5vZNYPLzsgcnOqimE6fCIH10idoSsmo0h7-Njvz4599cI" />
+                            <div class="flex justify-between items-center">
+                                <span class="font-headline font-extrabold text-2xl text-secondary">Rp 100.000</span>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] hover:translate-y-[-4px] transition-transform duration-500">
+                            <h3 class="font-headline font-bold text-xl text-on-surface mb-1">Top Boost 500ml</h3>
+                            <p class="text-sm text-on-surface-variant font-body mb-6">Volume: 500ml</p>
+                            <img class="w-full aspect-video object-cover rounded-2xl mb-6"
+                                data-alt="lush healthy vegetable garden with various shades of green under soft diffused afternoon light"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxzflFWMTBmNlaRD7AtcdybGdQToL6Gn0FlJOxQaD1QAA28C0EbckGXoU2inmzcqFrPC_UhOstAVOh3uJ9ydAeW_HqnKHL9NkDsK91u8RpncccKZoxbD9BPpO_9dh2_WVW9alG1_HhNRxSyzXxvAAKtgUtg3tRi0Z3P8hF2588utd7zrVBprcZeugR0xahMSqf57CepeTeu21hNmRfcyTinPcUaaBOIxYyg8kUB83LoiLBgqLq9uOjXZdKKrlezBhcNRPJYfqvxDo" />
+                            <div class="flex justify-between items-center">
+                                <span class="font-headline font-extrabold text-2xl text-secondary">Rp 180.000</span>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-4 mb-10">
+                        <h2 class="font-headline font-extrabold text-3xl text-on-surface">Fungisida</h2>
+                        <div class="h-[2px] flex-grow bg-outline-variant/20"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div
+                            class="relative bg-surface-container-lowest rounded-3xl p-8 shadow-[0_12px_32px_rgba(23,29,20,0.06)] flex flex-col md:flex-row gap-8 md:col-span-2 overflow-hidden group">
+                            <div class="absolute top-0 left-0 w-2 h-full bg-primary transition-all group-hover:w-4">
+                            </div>
+                            <div class="flex-1 space-y-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary"
+                                        style="font-variation-settings: 'FILL' 1;">verified</span>
+                                    <span
+                                        class="text-[0.6875rem] font-label font-bold uppercase tracking-widest text-primary">Top
+                                        Rated Recommendation</span>
+                                </div>
+                                <h3 class="font-headline font-extrabold text-3xl text-on-surface">Amistartop 250ml</h3>
+                                <p class="text-on-surface-variant leading-relaxed">Solusi sistemik untuk perlindungan
+                                    gandum dan padi dari serangan jamur blas dan bercak daun.</p>
+                                <div class="pt-4 flex items-center gap-6">
+                                    <div class="text-secondary font-headline font-black text-3xl">Rp 125.000</div>
+                                    <button
+                                        class="bg-surface-container text-on-surface px-6 py-3 rounded-full font-headline font-bold hover:bg-primary hover:text-on-primary transition-all">Pilih
+                                        Produk</button>
+                                </div>
+                            </div>
+                            <div class="md:w-1/3">
+                                <img class="w-full h-full object-cover rounded-2xl transform transition-transform group-hover:scale-110"
+                                    data-alt="microscopic view of plant cells under specialized agricultural lighting showing health and vitality"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN_CCLBilvwxdybLAGVeFGE6-cQ6XWOgqgE7ftXsEIObmfpL8HPcsi_h0oXR4gsQg3GW8vHAHoVBZDQmtzApL_aZiaD8zYyxRxpWigPuZaQlwGTkahl4BMq3ivVy3-nbX2-u9xUBEsR-vd5Y6_nfO6GD-Js_CEEaH3dWPZLBvEt6qYsOjNgNKAzj3ZD7_F-o5xxYTrRiLBxAEQ6BtplHbFnDc2PzU1XtQzwFy4HrYrSWiU0bjW-ogXnGdjwEButYHRYzFmeS757M" />
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-8">
+                            <div
+                                class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] flex justify-between items-center group cursor-pointer">
+                                <div>
+                                    <h4 class="font-headline font-bold text-lg text-on-surface">Acapela 100ml</h4>
+                                    <p class="text-secondary font-headline font-bold">Rp 75.000</p>
+                                </div>
+                                <span
+                                    class="material-symbols-outlined text-outline group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+                            </div>
+                            <div
+                                class="bg-surface-container-lowest rounded-3xl p-6 shadow-[0_12px_32px_rgba(23,29,20,0.06)] flex justify-between items-center group cursor-pointer">
+                                <div>
+                                    <h4 class="font-headline font-bold text-lg text-on-surface">Aneto 500ml</h4>
+                                    <p class="text-secondary font-headline font-bold">Rp 190.000</p>
+                                </div>
+                                <span
+                                    class="material-symbols-outlined text-outline group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-zinc-50 dark:bg-zinc-900 w-full py-12 border-t border-zinc-200/20 dark:border-zinc-800/20">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <div class="font-manrope font-extrabold text-green-900 dark:text-green-100 text-xl">Digital Agronomist
+                </div>
+                <p class="text-zinc-500 dark:text-zinc-400 font-jakarta text-sm antialiased max-w-sm">
+                    © 2024 Digital Agronomist. Precision Eco-Agriculture. Platform pendukung keputusan petani modern
+                    berbasis data.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 transition-opacity font-jakarta text-sm"
+                    href="#">Tentang Kami</a>
+                <a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 transition-opacity font-jakarta text-sm"
+                    href="#">Kebijakan Privasi</a>
+                <a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 transition-opacity font-jakarta text-sm"
+                    href="#">Bantuan</a>
+                <a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 transition-opacity font-jakarta text-sm"
+                    href="#">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Result -->
+    <div id="recommendation-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        <div class="relative bg-surface rounded-[2rem] shadow-2xl w-full max-w-4xl p-5 sm:p-8 max-h-[90vh] overflow-y-auto z-10 border border-outline-variant/30">
+            <div class="flex justify-between items-center mb-8 pb-4 border-b border-outline-variant/30">
+                <h2 class="font-headline font-extrabold text-3xl text-primary flex items-center gap-3">
+                    <span class="material-symbols-outlined text-4xl">energy_savings_leaf</span>
+                    Rekomendasi Terbaik
+                </h2>
+                <button onclick="closeModal()" class="w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center text-on-surface-variant transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <div id="product-list" class="space-y-6 mb-8">
+                <!-- Injected via JS -->
+            </div>
+            
+            <div class="bg-surface-container-high rounded-2xl p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <p class="text-sm font-label font-bold text-on-surface-variant uppercase tracking-wider mb-1">Total Biaya</p>
+                    <p id="total-price" class="font-headline font-black text-4xl text-primary">Rp 0</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm font-label font-bold text-on-surface-variant uppercase tracking-wider mb-1">Sisa Budget</p>
+                    <p id="remaining-budget" class="font-headline font-bold text-xl text-secondary">Rp 0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Produk
+        const products = [
+            { id: "ins1", category: "Insektisida", name: "Alika 100ml", price: 65000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA5yhCI9VlIVFq4hBkACRu5-_JEebi2-3M3roLhpHP2WB_i_ApKLG-v_exNQEkeMUNWc9dqkeus_ch1P1FDVW8LXDH4Azjb5iB0E6N7ss_btXI-g4S9cPIf8XNHkvcQGZN7wCJ-jRSyzN5DZL8f0j_aXmPDpwp-kJ9RjlckYeNHClW6oULxFDGdd1igFjstDxQPD4IVLgHB3ur4f9EydGQTNWaJR45MDayxvDjRhAjQ2GnZDeehNUYrUPH0OONs7P7P4URNpekw0nc", profile: { core: 2, sec: 2 } },
+            { id: "ins2", category: "Insektisida", name: "Abacel 250ml", price: 100000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAp-1nPVo9SJd-KcUCGGTURAPEQtlyp72gP_viunH3hlWfGjuY4RdIJ8_K7WRIuSk_cDJZKWlFc_p2VXNoNhlTUEz5PrcDYvkvNLhf5OY1SbegIBcIqOmIfV0HLzE5qPr0w1gfb680MTISmPlY6NDOL3HdgcJt_4LDQn40CfI-BFchZvtzo2bCDDr-1rWYt5TFbQNYA0WQVSNBi9c1mZKqseF4i7yHEeFNQ4x_JGW8AX_v9TmkAPARb7s-m_MzvLdtwGC1bBO8Oc18", profile: { core: 4, sec: 3 } },
+            { id: "ins3", category: "Insektisida", name: "Incipio 500ml", price: 165000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC3f5mpuUYt5g0wwtTLT0gpWVWzNzTL_-x0IRWpJR-GINGT-7s-wPRLZl6SVJbC39xQJk8zyH8PCK_SOmjz3SWpxqL83nRDZNoACB8LdxeAlhfCAqBHDGpeXhqqcadGFNGFlEYODpQFtAVIExFNr6MkzQixWk5G8DSH605p4_2RZx0N_NsKnp8hsiFD3XN3EgWpdRkUWEZNckz1ed-xF8qgOOxK8tfWu_WpBaWMBPeB73XOMceZREUDUt8vSX1rTQrmZqv3FkIXZNI", profile: { core: 5, sec: 5 } },
+            
+            { id: "her1", category: "Herbisida", name: "Tamaxone 100ml", price: 70000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBzhhBJXnVi4lr2KI8oJ0Vt16rr3i_vX5NmMxquL672HkEULDPNGtLzu-VsB7XaeXohvMsa4o6ZZbeTwpTNUIL4iqgXdDZ4DwhXkTvTfVNuKiz6_gdbI8aKzj-ED7CBOOoGEMzKz0Ys-97roipf0vmjHJcDfgLc2U0cUgUxxfxBZerieiNcN1dp8QdEYDvofdby-3nVauFJ3GR_TqJasZgeZdDrzOWB6BH9zGOAUXK11cnaNsU06VZ2E4ERJp3Ms22ppg1ELO1C38k", profile: { core: 2, sec: 1 } },
+            { id: "her2", category: "Herbisida", name: "Tridoxone 250ml", price: 100000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDkaQzUIyOTjCV4OfiyVg0SJbNigCvAqTPvHyKSqsWQ0G5PIL5J4vPgnXZSSOXFcfLd-Q9hQ82mHGnDv0nrs8ke_VlUsyaSuIBUER6kL03XEArJ7bBVQFJQH3Eg8eyxqwo2tDZAOlMcoYHHXa8tKyeLfMq8QAHduKFNTX-z01hC94b0cOfbf_vBSHracX5xlbmrrACZXuxLUvx-dzcaJRllFyKqeXytuh5vZNYPLzsgcnOqimE6fCIH10idoSsmo0h7-Njvz4599cI", profile: { core: 4, sec: 2 } },
+            { id: "her3", category: "Herbisida", name: "Top Boost 500ml", price: 180000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCxzflFWMTBmNlaRD7AtcdybGdQToL6Gn0FlJOxQaD1QAA28C0EbckGXoU2inmzcqFrPC_UhOstAVOh3uJ9ydAeW_HqnKHL9NkDsK91u8RpncccKZoxbD9BPpO_9dh2_WVW9alG1_HhNRxSyzXxvAAKtgUtg3tRi0Z3P8hF2588utd7zrVBprcZeugR0xahMSqf57CepeTeu21hNmRfcyTinPcUaaBOIxYyg8kUB83LoiLBgqLq9uOjXZdKKrlezBhcNRPJYfqvxDo", profile: { core: 5, sec: 3 } },
+            
+            { id: "fun1", category: "Fungisida", name: "Acapela 100ml", price: 75000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDkN_CCLBilvwxdybLAGVeFGE6-cQ6XWOgqgE7ftXsEIObmfpL8HPcsi_h0oXR4gsQg3GW8vHAHoVBZDQmtzApL_aZiaD8zYyxRxpWigPuZaQlwGTkahl4BMq3ivVy3-nbX2-u9xUBEsR-vd5Y6_nfO6GD-Js_CEEaH3dWPZLBvEt6qYsOjNgNKAzj3ZD7_F-o5xxYTrRiLBxAEQ6BtplHbFnDc2PzU1XtQzwFy4HrYrSWiU0bjW-ogXnGdjwEButYHRYzFmeS757M", profile: { core: 2, sec: 2 } },
+            { id: "fun2", category: "Fungisida", name: "Amistartop 250ml", price: 125000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDkN_CCLBilvwxdybLAGVeFGE6-cQ6XWOgqgE7ftXsEIObmfpL8HPcsi_h0oXR4gsQg3GW8vHAHoVBZDQmtzApL_aZiaD8zYyxRxpWigPuZaQlwGTkahl4BMq3ivVy3-nbX2-u9xUBEsR-vd5Y6_nfO6GD-Js_CEEaH3dWPZLBvEt6qYsOjNgNKAzj3ZD7_F-o5xxYTrRiLBxAEQ6BtplHbFnDc2PzU1XtQzwFy4HrYrSWiU0bjW-ogXnGdjwEButYHRYzFmeS757M", profile: { core: 4, sec: 3 } },
+            { id: "fun3", category: "Fungisida", name: "Aneto 500ml", price: 190000, img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDkN_CCLBilvwxdybLAGVeFGE6-cQ6XWOgqgE7ftXsEIObmfpL8HPcsi_h0oXR4gsQg3GW8vHAHoVBZDQmtzApL_aZiaD8zYyxRxpWigPuZaQlwGTkahl4BMq3ivVy3-nbX2-u9xUBEsR-vd5Y6_nfO6GD-Js_CEEaH3dWPZLBvEt6qYsOjNgNKAzj3ZD7_F-o5xxYTrRiLBxAEQ6BtplHbFnDc2PzU1XtQzwFy4HrYrSWiU0bjW-ogXnGdjwEButYHRYzFmeS757M", profile: { core: 5, sec: 5 } }
+        ];
+
+        // Tabel Bobot Selisih GAP (DSS Profile Matching)
+        const gapWeights = {
+            "0": 5, "1": 4.5, "-1": 4, "2": 3.5, "-2": 3, "3": 2.5, "-3": 2, "4": 1.5, "-4": 1, "5": 1, "-5": 1
+        };
+
+        function calculateProfileMatching(targetCore, targetSec, categoryProducts) {
+            let bestProduct = null;
+            let maxScore = -1;
+
+            categoryProducts.forEach(prod => {
+                let gapCore = targetCore - prod.profile.core;
+                let gapSec = targetSec - prod.profile.sec;
+                
+                let weightCore = gapWeights[gapCore.toString()] || 1;
+                let weightSec = gapWeights[gapSec.toString()] || 1;
+                
+                // Bobot NCF = 60%, NSF = 40%
+                let totalScore = (weightCore * 0.6) + (weightSec * 0.4);
+                
+                if (totalScore > maxScore) {
+                    maxScore = totalScore;
+                    bestProduct = prod;
+                }
+            });
+            return bestProduct;
+        }
+
+        function recommendProducts() {
+            let inputSerangga = parseInt(document.getElementById('serangga-slider').value);
+            let inputJamur = parseInt(document.getElementById('jamur-slider').value);
+            let inputTanaman = parseInt(document.getElementById('tanaman-slider').value);
+            let budget = parseInt(document.getElementById('budget-slider').value);
+
+            let insecProds = products.filter(p => p.category === 'Insektisida');
+            let fungiProds = products.filter(p => p.category === 'Fungisida');
+            let herbProds = products.filter(p => p.category === 'Herbisida');
+
+            // Hitung DSS untuk tiap kategori
+            let bestInsec = calculateProfileMatching(inputSerangga, inputTanaman, insecProds);
+            let bestFungi = calculateProfileMatching(inputJamur, inputTanaman, fungiProds);
+            
+            // Perbaikan Logika: Target Profile Herbisida berbanding lurus dengan parameter input
+            let targetHerbisida = inputTanaman; 
+            let bestHerb = calculateProfileMatching(targetHerbisida, targetHerbisida, herbProds);
+
+            // Daftar Rasio Dasar berdasarkan input parameter level (0-5)
+            let priorities = [
+                { product: bestInsec, baseParam: inputSerangga, qty: 0 },
+                { product: bestFungi, baseParam: inputJamur, qty: 0 },
+                { product: bestHerb, baseParam: inputTanaman, qty: 0 }
+            ];
+
+            // Abaikan kategori dengan input = 0 (skala nihil)
+            priorities = priorities.filter(p => p.baseParam > 0);
+
+            let remainingBudget = budget;
+            let totalSpent = 0;
+
+            // Algoritma alokasi proporsional murni berbasis Rasio Parameter (qty / baseParam)
+            let loopGuard = 0;
+            while(loopGuard < 200) {
+                loopGuard++;
+                
+                // Urutkan item berdasarkan "ketertinggalan" rasio pemenuhan (SEMAKIN KECIL SEMAKIN DIPRIORITASKAN)
+                // Jika rasio sama, prioritaskan produk dengan bobot kasus (baseParam) tertinggi
+                priorities.sort((a, b) => {
+                    let ratioA = a.qty / a.baseParam;
+                    let ratioB = b.qty / b.baseParam;
+                    if (ratioA !== ratioB) return ratioA - ratioB;
+                    return b.baseParam - a.baseParam;
+                });
+                
+                // Cari produk dalam urutan prioritas yang masuk budget
+                let boughtInThisLoop = false;
+                for (let i = 0; i < priorities.length; i++) {
+                    let p = priorities[i];
+                    if (p.product.price <= remainingBudget) {
+                        p.qty += 1;
+                        remainingBudget -= p.product.price;
+                        totalSpent += p.product.price;
+                        boughtInThisLoop = true;
+                        break; 
+                    }
+                }
+                
+                // Jika sisa budget tidak cukup untuk produk apa pun
+                if (!boughtInThisLoop) break;
+            }
+
+            // Render hasil
+            const finalPicks = priorities.filter(p => p.qty > 0);
+            renderModal(finalPicks, totalSpent, remainingBudget);
+        }
+
+        function renderModal(items, totalSpent, remainingBudget) {
+            const listEl = document.getElementById('product-list');
+            listEl.innerHTML = '';
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center p-8 bg-error-container/20 rounded-2xl">
+                        <span class="material-symbols-outlined text-5xl text-error mb-4">money_off</span>
+                        <h3 class="font-headline font-bold text-xl text-on-surface mb-2">Budget Kurang</h3>
+                        <p class="text-on-surface-variant font-body">Budget Anda tidak mencukupi untuk mendapatkan rekomendasi produk apapun. Silakan tambahkan budget minimal Rp 65.000.</p>
+                    </div>
+                `;
+            } else {
+                items.forEach(item => {
+                    const totalCost = item.qty * item.product.price;
+                    listEl.innerHTML += `
+                        <div class="flex flex-col sm:flex-row items-center gap-6 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-24 h-24 shrink-0 bg-surface rounded-xl overflow-hidden p-2">
+                                <img src="${item.product.img}" class="w-full h-full object-contain" alt="${item.product.name}">
+                            </div>
+                            <div class="flex-grow text-center sm:text-left">
+                                <span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">${item.product.category}</span>
+                                <h3 class="font-headline font-extrabold text-xl text-on-surface">${item.product.name}</h3>
+                                <p class="text-sm font-body text-on-surface-variant">Rp ${item.product.price.toLocaleString('id-ID')} / pcs</p>
+                            </div>
+                            <div class="flex items-center gap-6 mt-4 sm:mt-0">
+                                <div class="text-center sm:text-right">
+                                    <p class="text-[10px] uppercase font-bold text-outline tracking-wider mb-1">Kuantitas</p>
+                                    <div class="px-4 py-1 bg-secondary-container text-on-secondary-container rounded-full font-headline font-black text-lg">
+                                        ${item.qty}x
+                                    </div>
+                                </div>
+                                <div class="text-right min-w-[120px]">
+                                    <p class="text-[10px] uppercase font-bold text-outline tracking-wider mb-1">Subtotal</p>
+                                    <div class="font-headline font-extrabold text-xl text-primary">Rp ${totalCost.toLocaleString('id-ID')}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById('total-price').innerText = `Rp ${totalSpent.toLocaleString('id-ID')}`;
+            document.getElementById('remaining-budget').innerText = `Rp ${remainingBudget.toLocaleString('id-ID')}`;
+            
+            // Tampilkan modal
+            const modal = document.getElementById('recommendation-modal');
+            modal.classList.remove('hidden');
+            // Sedikit delay agar transisi opasitas bekerja
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('recommendation-modal');
+            modal.classList.add('hidden');
+        }
+    </script>
+</body>
+
+</html>
